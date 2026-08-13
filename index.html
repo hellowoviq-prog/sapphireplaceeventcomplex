@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Sapphire Palace — AI Event Assistant</title>
+<style>
+:root{
+  --bg:#f5f7f8;--card:#fff;--ink:#172027;--muted:#69757d;
+  --accent:#0b6b57;--accent2:#0f846c;--line:#e5e9eb;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+.app{width:100%;max-width:430px;min-height:100vh;margin:auto;background:#fff;display:flex;flex-direction:column;box-shadow:0 0 30px #00000012}
+header{padding:18px 16px 14px;background:linear-gradient(135deg,#063f35,#0b6b57);color:#fff;display:flex;align-items:center;gap:12px}
+.logo{width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#0b6b57;font-weight:800;font-size:10px;text-align:center;line-height:1.05}
+h1{font-size:18px;margin:0}.online{font-size:12px;opacity:.85;margin-top:3px}
+.chat{flex:1;padding:18px 14px 110px;background:#f4f7f6;overflow:auto}
+.msg{max-width:86%;padding:12px 14px;border-radius:16px;margin:9px 0;font-size:14px;line-height:1.45;box-shadow:0 1px 2px #0000000a}
+.bot{background:#fff;border:1px solid var(--line);border-top-left-radius:5px}
+.user{margin-left:auto;background:var(--accent);color:#fff;border-bottom-right-radius:5px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.quick button{border:1px solid #b9d8d0;background:#fff;color:var(--accent);padding:9px 11px;border-radius:20px;font-size:12px}
+.composer{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(430px,100%);padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);display:flex;gap:8px}
+input{flex:1;border:1px solid #dce2e4;border-radius:24px;padding:12px 14px;font-size:14px;outline:none}
+.send{border:0;background:var(--accent);color:#fff;border-radius:50%;width:44px;height:44px;font-size:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:8px}
+.card b{display:block;margin-bottom:5px}.cta{display:block;width:100%;border:0;background:var(--accent);color:#fff;padding:11px;border-radius:10px;margin-top:10px;font-weight:600}
+small{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="logo">SAPPHIRE<br>PALACE</div>
+  <div><h1>Sapphire Palace Event Complex</h1><div class="online">● AI Event Assistant · Online 24/7</div></div>
+</header>
+
+<main class="chat" id="chat">
+  <div class="msg bot">Hi! 👋 Welcome to <b>Sapphire Palace Event Complex</b>.<br><br>I can help with venue details, packages, menus, availability and booking inquiries.</div>
+  <div class="msg bot">To check your event requirements, please share:<br><br>
+  <b>1.</b> Date of your event<br><b>2.</b> Number of guests<br><b>3.</b> Event timings<br><b>4.</b> Menu required</div>
+  <div class="quick">
+    <button onclick="quick('I want to check availability')">Check availability</button>
+    <button onclick="quick('Show me packages')">View packages</button>
+    <button onclick="quick('I want to book a visit')">Book a visit</button>
+    <button onclick="quick('Show me menu options')">Menu options</button>
+  </div>
+</main>
+
+<div class="composer">
+  <input id="input" placeholder="Ask about your event..." onkeydown="if(event.key==='Enter')send()">
+  <button class="send" onclick="send()">➤</button>
+</div>
+</div>
+
+<script>
+const chat=document.getElementById('chat'), input=document.getElementById('input');
+function add(text,who='bot'){
+ const d=document.createElement('div'); d.className='msg '+who; d.innerHTML=text; chat.appendChild(d); chat.scrollTop=chat.scrollHeight;
+}
+function quick(t){input.value=t;send()}
+function send(){
+ const t=input.value.trim(); if(!t)return;
+ add(t,'user'); input.value='';
+ setTimeout(()=>reply(t.toLowerCase()),450);
+}
+function reply(t){
+ if(t.includes('availability')||t.includes('available')){
+   add('Sure. Please send your <b>event date</b>, <b>number of guests</b> and preferred <b>timing</b>. I’ll organize the requirements for the booking team.<div class="card"><b>Example</b><small>20 September · 250 guests · 7 PM–11 PM</small></div>');
+ }else if(t.includes('package')){
+   add('We can present suitable packages based on your <b>guest count, event type and menu requirements</b>.<button class="cta" onclick="quick(\'I want a package quotation\')">Request a quotation</button>');
+ }else if(t.includes('menu')){
+   add('I can help you shortlist a menu according to your event. Please tell me whether it is a <b>wedding, mehndi, corporate event, birthday</b> or another occasion.');
+ }else if(t.includes('visit')||t.includes('book')){
+   add('Absolutely. Please share your <b>name</b>, preferred <b>visit date</b> and <b>phone number</b>. Our team can follow up with you.');
+ }else if(t.includes('price')||t.includes('quotation')||t.includes('quote')){
+   add('I can collect your requirements and prepare a quotation request. Please share your <b>event date, guest count, event type and menu preference</b>.');
+ }else{
+   add('Absolutely. I can help with <b>availability, packages, menus, pricing, venue details and booking inquiries</b>. What would you like to know?');
+ }
+}
+</script>
+</body>
+</html>
